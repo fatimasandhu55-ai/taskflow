@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Productivity Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="brand"><span class="logo">✓</span> TaskFlow</span>
+    <span id="todayLabel"></span>
+  </nav>
+
+  <main class="app">
+    <header class="hero">
+      <h1>Plan your day. <span>Finish it.</span></h1>
+      <p>Organise work, study and personal tasks in one place.</p>
+    </header>
+
+    <div id="errorBanner" class="banner" role="alert" hidden>
+      <span id="errorText"></span>
+      <button type="button" id="retryButton">Retry</button>
+    </div>
+
+    <section class="stats" aria-live="polite">
+      <div class="glass stat"><strong id="totalCount">0</strong><span>Total</span></div>
+      <div class="glass stat"><strong id="activeCount">0</strong><span>Active</span></div>
+      <div class="glass stat"><strong id="doneCount">0</strong><span>Completed</span></div>
+      <div class="glass stat"><strong id="overdueCount">0</strong><span>Overdue</span></div>
+    </section>
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <form id="taskForm" class="glass card">
+      <input id="titleInput" type="text" placeholder="What needs to be done?" maxlength="120" required aria-label="Task title">
+      <div class="row">
+        <select id="categoryInput" aria-label="Category">
+          <option>Work</option>
+          <option>Personal</option>
+          <option>Study</option>
+        </select>
+        <input id="dueInput" type="date" aria-label="Due date">
+        <button type="submit" class="primary">+ Add Task</button>
+      </div>
+      <p id="formError" class="form-error" role="alert"></p>
+    </form>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="All">All categories</option>
+        <option>Work</option>
+        <option>Personal</option>
+        <option>Study</option>
+      </select>
+      <div class="filters" role="group" aria-label="Filter by status">
+        <button type="button" data-filter="All" class="active">All</button>
+        <button type="button" data-filter="Active">Active</button>
+        <button type="button" data-filter="Completed">Completed</button>
+      </div>
+    </section>
+
+    <ul id="taskList"></ul>
+    <p id="emptyMessage" class="glass empty" hidden></p>
+    <button type="button" id="clearCompleted" class="link" hidden>Clear completed</button>
+  </main>
+
+  <footer>TaskFlow · Your data stays in your browser</footer>
+
+  <!-- Order matters: storage, then state, then UI -->
+  <script src="storage.js"></script>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
